@@ -10,7 +10,7 @@ from reasoning import generate_reasoning
 reasoning = True
 history = {"messages": []}   # выносим наверх, чтобы parse_command точно видел её через global
 
-CHANCE_TO_DIE = 0.14  # 😈 14% шанс что программа завершится в любой момент
+CHANCE_TO_DIE = 0.8  # 😈 8% шанс что программа завершится в любой момент
 
 
 def maybe_die():

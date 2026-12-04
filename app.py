@@ -10,10 +10,20 @@ from reasoning import generate_reasoning
 reasoning = True
 history = {"messages": []}   # выносим наверх, чтобы parse_command точно видел её через global
 
+CHANCE_TO_DIE = 0.14  # 😈 14% шанс что программа завершится в любой момент
+
+
+def maybe_die():
+    # 😈 проверяем "а не пора ли умереть?" — вызываем в разных точках программы
+    if random.random() < CHANCE_TO_DIE:
+        print("\n💀 Mazak решил внезапно завершиться (14% шанс)...")
+        raise SystemExit
+
 
 def outreas(text, msssg):
     lines = generate_reasoning(text, msssg)
     for line in lines:
+        maybe_die()  # 😈 шанс умереть на каждой строке рассуждения
         for char in line:
             print(char, end='', flush=True)
             time.sleep(random.uniform(0.1, 0.3))
@@ -22,6 +32,7 @@ def outreas(text, msssg):
 
 def parse_command(command):
     global reasoning, history   # ← без этого оба имени локальные
+    maybe_die()  # 😈 шанс умереть прямо во время обработки команды
     if command == "exit":
         raise SystemExit
     if command == "export_history":
@@ -35,6 +46,7 @@ def parse_command(command):
 console = Console()
 
 if __name__ == "__main__":
+    maybe_die()  # 😈 шанс умереть ещё до старта
     mazak = Mazak()
     print(f"==============Mazak v{mazak.version}===================")
     console = Console()
@@ -42,11 +54,13 @@ if __name__ == "__main__":
     console.print(Image(namee))
     try:
         while True:
+            maybe_die()  # 😈 шанс умереть в начале каждой итерации
             text = input("👤 ты (you) >")
             if text.startswith("/"):
                 parse_command(text[1:])
                 continue
 
+            maybe_die()  # 😈 шанс умереть перед запросом к Mazak
             q = mazak.query(text)
             thinking_msg = "🤖 Mazak > думает..."
             print(thinking_msg)
@@ -57,6 +71,7 @@ if __name__ == "__main__":
             else:
                 lines = None                   # ← чтобы append не падал
 
+            maybe_die()  # 😈 шанс умереть перед выводом ответа
             print()
             print(f"🤖 Mazak > {q.answer}")
             history["messages"].append({

@@ -41,13 +41,17 @@ mazak_letters = {
 }
 
 class Query:
-    def __init__(self, text):
-        answer = []
+     def __init__(self, text):
+        self.text = text
 
+        answer = []
         for char in text:
-            answer.append(mazak_letters.get(char, " "))
+            answer.append(str(mazak_letters.get(char, " ")))
 
         if random.randint(0, 100) == 14:
-            self.answer = "Ошибка 4834802: Наш протокол сьел ваш запрос :(, но зато ему былов вкусно! 😁"
+            self.answer = (
+                "Ошибка 4834802: Наш протокол съел ваш запрос :(, "
+                "но зато ему было вкусно! 😁"
+            )
         else:
             self.answer = " и ".join(answer)

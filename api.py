@@ -2,7 +2,7 @@ import ru # local file,локальный файл
 import eng # also a local file, тоже локальный файл
 class Mazak:
     def __init__(self):
-        self.version = "1.0.0"
+        self.version = "1.0.1"
     def query(self, text):
         text = text.upper()
         if text.isascii():
